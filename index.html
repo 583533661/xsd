@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>梁山忠义榜 · 水浒英雄历练</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 背景仿古宣纸色，沉稳不刺眼 */
+        body {
+            min-height: 100vh;
+            background: #cbbd9b;
+            background-image: linear-gradient(145deg, #dacaa8 0%, #baa77d 100%);
+            font-family: 'Segoe UI', '华文楷书', 'Microsoft YaHei', 'PingFang SC', '古风', 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        /* 主面板：暖褐底色，仿古绢布感 */
+        .app-container {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            background: #f6efdf;
+            background-image: radial-gradient(circle at 10% 30%, rgba(120, 70, 30, 0.05) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            border-radius: 64px 48px 64px 48px;
+            box-shadow: 0 20px 35px rgba(40, 25, 10, 0.4), inset 0 1px 2px rgba(255, 240, 200, 0.6);
+            overflow: hidden;
+            border: 1px solid #c7a36b;
+        }
+
+        /* 牌匾：古铜色 */
+        .global-top-banner {
+            background: #b87830;
+            background-image: linear-gradient(135deg, #cf964a 0%, #a86828 100%);
+            text-align: center;
+            padding: 18px 10px 14px;
+            border-bottom: 3px solid #f9e0a0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .global-top-banner h1 {
+            font-size: 2.2rem;
+            letter-spacing: 8px;
+            font-weight: 800;
+            color: #2b1d0f;
+            text-shadow: 2px 2px 0 #eab86a;
+            font-family: '华文楷书', 'KaiTi', cursive;
+        }
+
+        .panel {
+            padding: 28px 28px 36px;
+            transition: 0.2s;
+        }
+
+        .hidden-panel {
+            display: none;
+        }
+
+        .hero-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #954f20;
+            text-shadow: 1px 1px 0 #f5d49c;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            font-family: '华文楷书', 'KaiTi', cursive;
+        }
+
+        .sub {
+            text-align: center;
+            color: #b7672c;
+            border-top: 2px solid #e0c28a;
+            border-bottom: 2px solid #e0c28a;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 20px;
+            padding: 6px 20px;
+            font-size: 0.85rem;
+            background: #faf0dd;
+            border-radius: 40px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .card {
+            background: #fef4e6;
+            border-radius: 48px;
+            padding: 20px 24px;
+            margin: 18px 0;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1), inset 0 1px 0 #fffae8;
+            border: 1px solid #e2cb9b;
+        }
+
+        .hero-badge {
+            background: #2f2a22;
+            color: #ffda9e;
+            padding: 12px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5), 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hero-badge span {
+            color: #ffcf7a;
+            margin: 0 6px;
+        }
+
+        .draw-result-area {
+            background: #f9efdd;
+            border-radius: 40px;
+            margin-top: 20px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #e2cb9b;
+        }
+        .drawn-hero-name {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #b15518;
+            margin: 12px 0;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+        input, button {
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+
+        input {
+            background: #fffaf2;
+            border: 2px solid #e1ca97;
+            padding: 12px 18px;
+            border-radius: 60px;
+            width: 100%;
+            font-size: 1rem;
+            margin: 10px 0;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: #bc7f42;
+            box-shadow: 0 0 0 3px rgba(188,127,66,0.25);
+        }
+
+        button {
+            background: #b6793c;
+            color: white;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.15s;
+            box-shadow: 0 3px 0 #6e401b;
+            margin: 6px 5px;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #6e401b;
+        }
+        .btn-gold {
+            background: #e2a526;
+            color: #2c1b0c;
+            box-shadow: 0 3px 0 #9a691f;
+        }
+        .btn-outline {
+            background: #cbaa7a;
+            box-shadow: 0 3px 0 #7a562c;
+            color: #2a1c0e;
+        }
+        .btn-small {
+            padding: 8px 14px;
+            font-size: 0.9rem;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .loyalty-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: #eedfc7;
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 80px;
+            color: #9b551f;
+            letter-spacing: 2px;
+            margin: 10px 0;
+            font-family: monospace;
+            border: 1px solid #dcb777;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .score-buttons {
+            background: #f9efdd;
+            border-radius: 48px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+
+        hr {
+            border-color: #e7cf9e;
+            margin: 15px 0;
+        }
+
+        .final-message {
+            background: #feeedb;
+            border-left: 8px solid #c98642;
+            padding: 20px;
+            border-radius: 32px;
+            font-style: italic;
+            font-weight: 500;
+            color: #543a20;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+
+        .restart-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .restart-link button {
+            background: #a57343;
+            box-shadow: 0 2px 0 #5a3a18;
+        }
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #b58045;
+            margin-top: 20px;
+        }
+        @media (max-width: 550px) {
+            .panel { padding: 20px 16px; }
+            .loyalty-number { font-size: 2.3rem; }
+            button { padding: 8px 14px; }
+            .global-top-banner h1 { font-size: 1.7rem; letter-spacing: 4px; }
+            .drawn-hero-name { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- 全局牌匾 -->
+    <div class="global-top-banner">
+        <h1>⚡ 梁山忠义榜 ⚡</h1>
+    </div>
+
+    <!-- 面板1: 抽英雄（包含页面内确认） -->
+    <div id="panelDraw" class="panel">
+        <div class="hero-title">⚔️ 招贤令 ⚔️</div>
+        <div class="center"><span class="sub">英雄相认 · 踏进聚义堂</span></div>
+        <div class="card">
+            <p style="font-weight:bold; margin-bottom:6px;">📜 少侠留名：</p>
+            <input type="text" id="studentNameInput" placeholder="请输入你的真实姓名" autocomplete="off">
+            <div class="center" style="margin-top: 15px;">
+                <button id="drawHeroBtn" class="btn-gold">🎲 抽取英雄身份 🎲</button>
+            </div>
+            <!-- 抽卡结果显示区域（初始隐藏） -->
+            <div id="drawResultArea" class="draw-result-area" style="display: none;">
+                <p>🏮 天定良缘，您抽中的好汉是：</p>
+                <div id="drawnHeroName" class="drawn-hero-name">——</div>
+                <div class="action-buttons">
+                    <button id="confirmHeroBtn" class="btn-gold">✅ 确认身份</button>
+                    <button id="redrawHeroBtn" class="btn-outline">🔄 重新抽取</button>
+                </div>
+            </div>
+        </div>
+        <footer>⚔️ 凭本事闯关 · 忠义值累加 ⚔️</footer>
+    </div>
+
+    <!-- 面板2: 统分系统（梁山招聘会 / 梁山忠义榜） -->
+    <div id="panelScore" class="panel hidden-panel">
+        <div class="hero-title">🏮 梁山招聘会 🏮</div>
+        <div class="center"><span class="sub">梁山忠义榜 · 自荐封赏</span></div>
+        <div class="card" style="text-align:center;">
+            <div class="hero-badge">
+                🎭 好汉 <span id="displayName">---</span>  ·  诨号 <span id="displayHero">---</span>
+            </div>
+            <div style="margin: 10px 0;">
+                <span style="font-size:1.2rem;">🏅 当前忠义值</span>
+                <div class="loyalty-number" id="loyaltyValueDisplay">0</div>
+            </div>
+            <div class="score-buttons">
+                <p style="margin-bottom:12px; font-weight:bold;">📯 积攒忠义值 · 显英雄本色 📯</p>
+                <div class="flex-row">
+                    <button id="addOneBtn" class="btn-gold">➕ 点一下 +1</button>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center;">
+                        <input type="number" id="customPointsInput" placeholder="数值" value="1" min="1" step="1" style="width:90px; margin:0; text-align:center;">
+                        <button id="addCustomBtn">➕ 加此分值</button>
+                    </div>
+                </div>
+                <p style="font-size:0.75rem; margin-top:10px;">※ 每完成一个课堂任务，即可自行增加忠义值 ※</p>
+            </div>
+            <hr>
+            <div class="center">
+                <button id="finalReportBtn" style="background:#b4672a; padding:14px 26px; font-size:1.1rem;">✅ 已完成全部任务 · 查看忠义总值 ✅</button>
+            </div>
+            <div class="restart-link">
+                <button id="resetFromScoreBtn" class="btn-small">🔁 重回聚义堂 · 重选英雄</button>
+            </div>
+        </div>
+        <footer>⚡ 每闯一关，忠义自添 · 最终封神 ⚡</footer>
+    </div>
+
+    <!-- 面板3: 最终结业 -->
+    <div id="panelFinal" class="panel hidden-panel">
+        <div class="hero-title">📜 梁山英雄榜 · 天命昭彰 📜</div>
+        <div class="card">
+            <div style="text-align:center;">
+                <span class="sub">🏆 最终忠义总值 🏆</span>
+                <div class="loyalty-number" id="finalLoyaltySpan">0</div>
+            </div>
+            <div class="final-message" id="finalMessageText">
+                各位好汉，今天的招聘会太精彩啦！小浒已经根据大家的表现，为每位英雄推送了专属的‘英雄进阶任务’，请大家查收并认真完成。
+            </div>
+            <div style="background:#fbefdf; border-radius:30px; padding:12px; margin-top:6px;">
+                <p>🔹 英雄档案 🔹</p>
+                <p>🏷️ 姓名：<strong id="finalNameLabel"></strong></p>
+                <p>🎭 英雄：<strong id="finalHeroLabel"></strong></p>
+                <p>✨ 忠义值：<span id="finalScoreLabel"></span> 点 ✨</p>
+            </div>
+            <div class="restart-link">
+                <button id="restartFromFinalBtn">🏮 再赴梁山 · 新的一轮 🏮</button>
+            </div>
+        </div>
+        <footer>替天行道 · 侠义永存</footer>
+    </div>
+</div>
+
+<script>
+    // 梁山20位英雄谱
+    const HERO_POOL = [
+        "宋江·及时雨", "卢俊义·玉麒麟", "吴用·智多星", "公孙胜·入云龙",
+        "关胜·大刀", "林冲·豹子头", "秦明·霹雳火", "呼延灼·双鞭",
+        "花荣·小李广", "柴进·小旋风", "鲁智深·花和尚", "武松·行者",
+        "董平·双枪将", "张清·没羽箭", "杨志·青面兽", "徐宁·金枪手",
+        "李逵·黑旋风", "戴宗·神行太保", "燕青·浪子", "石秀·拼命三郎"
+    ];
+
+    let currentState = {
+        studentName: "",
+        heroName: "",
+        loyalty: 0
+    };
+    let hasPostedFinal = false;
+    let isSessionActive = false;
+
+    // 临时存储
+    let pendingName = "";
+    let pendingHero = "";
+
+    // DOM 元素
+    const panelDraw = document.getElementById('panelDraw');
+    const panelScore = document.getElementById('panelScore');
+    const panelFinal = document.getElementById('panelFinal');
+    const studentNameInput = document.getElementById('studentNameInput');
+    const drawHeroBtn = document.getElementById('drawHeroBtn');
+    const drawResultArea = document.getElementById('drawResultArea');
+    const drawnHeroNameSpan = document.getElementById('drawnHeroName');
+    const confirmHeroBtn = document.getElementById('confirmHeroBtn');
+    const redrawHeroBtn = document.getElementById('redrawHeroBtn');
+
+    const displayNameSpan = document.getElementById('displayName');
+    const displayHeroSpan = document.getElementById('displayHero');
+    const loyaltyValueDisplay = document.getElementById('loyaltyValueDisplay');
+    const addOneBtn = document.getElementById('addOneBtn');
+    const addCustomBtn = document.getElementById('addCustomBtn');
+    const customPointsInput = document.getElementById('customPointsInput');
+    const finalReportBtn = document.getElementById('finalReportBtn');
+    const resetFromScoreBtn = document.getElementById('resetFromScoreBtn');
+    const finalLoyaltySpan = document.getElementById('finalLoyaltySpan');
+    const finalNameLabel = document.getElementById('finalNameLabel');
+    const finalHeroLabel = document.getElementById('finalHeroLabel');
+    const finalScoreLabel = document.getElementById('finalScoreLabel');
+    const restartFromFinalBtn = document.getElementById('restartFromFinalBtn');
+
+    function showPanel(panelId) {
+        panelDraw.classList.add('hidden-panel');
+        panelScore.classList.add('hidden-panel');
+        panelFinal.classList.add('hidden-panel');
+        if (panelId === 'draw') panelDraw.classList.remove('hidden-panel');
+        if (panelId === 'score') panelScore.classList.remove('hidden-panel');
+        if (panelId === 'final') panelFinal.classList.remove('hidden-panel');
+    }
+
+    function fullReset() {
+        currentState = { studentName: "", heroName: "", loyalty: 0 };
+        hasPostedFinal = false;
+        isSessionActive = false;
+        pendingName = "";
+        pendingHero = "";
+        if (studentNameInput) studentNameInput.value = "";
+        if (customPointsInput) customPointsInput.value = 1;
+        // 隐藏抽卡结果区域，恢复抽取按钮
+        drawResultArea.style.display = "none";
+        drawHeroBtn.style.display = "inline-block";
+        updateScoreUI();
+        showPanel('draw');
+    }
+
+    function updateScoreUI() {
+        if (loyaltyValueDisplay) loyaltyValueDisplay.innerText = currentState.loyalty;
+        if (displayNameSpan) displayNameSpan.innerText = currentState.studentName || "壮士";
+        if (displayHeroSpan) displayHeroSpan.innerText = currentState.heroName || "未定";
+    }
+
+    function drawRandomHero() {
+        return HERO_POOL[Math.floor(Math.random() * HERO_POOL.length)];
+    }
+
+    // 抽取英雄（在页面内显示结果，不跳转）
+    function performDraw() {
+        let rawName = studentNameInput.value.trim();
+        if (rawName === "") {
+            alert("🏮 英雄请留步！请先告知真实姓名 🏮");
+            return;
+        }
+        const hero = drawRandomHero();
+        pendingName = rawName;
+        pendingHero = hero;
+        // 显示结果区域
+        drawnHeroNameSpan.innerText = hero;
+        drawResultArea.style.display = "block";
+        drawHeroBtn.style.display = "none";   // 隐藏抽取按钮，避免重复抽取
+    }
+
+    // 确认身份，进入积分系统
+    function confirmIdentity() {
+        if (!pendingName || !pendingHero) {
+            // 如果没有待确认信息，重新显示抽取按钮
+            drawResultArea.style.display = "none";
+            drawHeroBtn.style.display = "inline-block";
+            return;
+        }
+        currentState.studentName = pendingName;
+        currentState.heroName = pendingHero;
+        currentState.loyalty = 0;
+        isSessionActive = true;
+        hasPostedFinal = false;
+        updateScoreUI();
+        // 隐藏结果区域，清理暂存
+        drawResultArea.style.display = "none";
+        drawHeroBtn.style.display = "inline-block";
+        showPanel('score');
+        pendingName = "";
+        pendingHero = "";
+    }
+
+    // 重新抽取（清除暂存，重新显示抽取按钮）
+    function redraw() {
+        drawResultArea.style.display = "none";
+        drawHeroBtn.style.display = "inline-block";
+        pendingName = "";
+        pendingHero = "";
+        // 不清空姓名输入框，方便重新输入
+    }
+
+    function addLoyalty(points) {
+        if (!isSessionActive) {
+            alert("尚未抽取英雄身份，请先回到首页抽取好汉！");
+            return false;
+        }
+        let addValue = Number(points);
+        if (isNaN(addValue) || addValue <= 0) {
+            alert("忠义值只能增加正整数！好汉请重试~");
+            return false;
+        }
+        addValue = Math.floor(addValue);
+        currentState.loyalty += addValue;
+        if (currentState.loyalty < 0) currentState.loyalty = 0;
+        updateScoreUI();
+        return true;
+    }
+
+    async function postFinalDataToApi() {
+        if (!currentState.studentName || !currentState.heroName) return false;
+        const payload = {
+            studentName: currentState.studentName,
+            heroName: currentState.heroName,
+            loyaltyPoints: currentState.loyalty,
+            timestamp: new Date().toISOString(),
+            lesson: "水浒传·侠客豪情项目式学习",
+            source: "梁山忠义榜系统"
+        };
+        try {
+            const response = await fetch('https://quickform.cn/api/am87rqr3ju', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                mode: 'cors',
+                body: JSON.stringify(payload)
+            });
+            if (response.ok) console.log("✅ 忠义值已上达梁山总寨！", payload);
+            else console.warn("⚠️ API响应异常", payload);
+            return true;
+        } catch (err) {
+            console.error("❌ 数据未能送达总寨，但记录已存:", err);
+            return false;
+        }
+    }
+
+    async function enterFinalPanel() {
+        if (!isSessionActive) {
+            alert("尚未抽取好汉身份，请先抽取英雄再完成历练！");
+            return;
+        }
+        if (!hasPostedFinal) {
+            await postFinalDataToApi();
+            hasPostedFinal = true;
+        }
+        finalNameLabel.innerText = currentState.studentName;
+        finalHeroLabel.innerText = currentState.heroName;
+        const finalPoints = currentState.loyalty;
+        finalScoreLabel.innerText = finalPoints;
+        finalLoyaltySpan.innerText = finalPoints;
+        const msgDiv = document.getElementById('finalMessageText');
+        if (msgDiv) {
+            msgDiv.innerHTML = `📢 各位好汉，今天的招聘会太精彩啦！小浒已经根据大家的表现，为每位英雄推送了专属的‘英雄进阶任务’，请大家查收并认真完成。 🎋`;
+        }
+        showPanel('final');
+    }
+
+    // 绑定事件
+    drawHeroBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        performDraw();
+    });
+    confirmHeroBtn.addEventListener('click', () => {
+        confirmIdentity();
+    });
+    redrawHeroBtn.addEventListener('click', () => {
+        redraw();
+    });
+
+    addOneBtn.addEventListener('click', () => {
+        if (isSessionActive) addLoyalty(1);
+        else alert("请先抽取英雄身份~");
+    });
+
+    addCustomBtn.addEventListener('click', () => {
+        if (!isSessionActive) {
+            alert("请先抽取英雄身份~");
+            return;
+        }
+        let val = customPointsInput.value;
+        if (val === "") val = 1;
+        let points = parseInt(val, 10);
+        if (isNaN(points) || points <= 0) {
+            alert("请输入大于0的整数忠义值！");
+            return;
+        }
+        addLoyalty(points);
+        customPointsInput.value = 1;
+    });
+
+    finalReportBtn.addEventListener('click', async () => {
+        if (isSessionActive) await enterFinalPanel();
+        else alert("尚未认领英雄，无法查看最终成绩！");
+    });
+
+    resetFromScoreBtn.addEventListener('click', () => {
+        if (confirm("⚠️ 重回聚义堂将重置当前忠义值及英雄身份，是否继续？")) {
+            fullReset();
+        }
+    });
+
+    restartFromFinalBtn.addEventListener('click', () => {
+        if (confirm("🏮 壮士是否要开启新一轮英雄历练？")) {
+            fullReset();
+        }
+    });
+
+    studentNameInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') drawHeroBtn.click();
+    });
+    customPointsInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') addCustomBtn.click();
+    });
+
+    fullReset();
+</script>
+</body>
+</html>
